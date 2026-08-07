@@ -1,0 +1,175 @@
+@import url('https://fonts.googleapis.com/css2?family=Montserrat:ital,wght@0,100..900;1,100..900&family=Nunito+Sans:ital,opsz,wght@0,6..12,200..1000;1,6..12,200..1000&display=swap');
+
+* {
+    padding: 0;
+    margin: 0;
+    box-sizing: border-box;
+    font-family: "Nunito Sans", sans-serif;
+}
+
+.content {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 100%;
+    height: 100vh;
+    background-color: rgb(252, 242, 176);
+}
+
+.card-border {
+    position: relative;
+    width: 465px;
+    height: 620px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    box-shadow: 0 4px 8px rgba(0, 0, 0, 0.3);
+    border-radius: 40px;
+    overflow: hidden;
+}
+
+/* Fondo giratorio */
+.card-border::before {
+    content: "";
+    position: absolute;
+    width: 200%;
+    height: 200%;
+    background: conic-gradient(
+        rgb(255, 48, 255),
+        rgb(0, 183, 255),
+        #e03f8d
+    );
+    animation: rotateAnim 6s linear infinite;
+    filter: blur(10px) brightness(1.1);
+    z-index: 0;
+}
+
+/* Fondo blanco interior (tarjeta real) */
+.card {
+    position: relative;
+    z-index: 1;
+    width: 450px;
+    height: 600px;
+    background-color: #fff;
+    border-radius: 35px;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    overflow: hidden;
+}
+@keyframes rotateAnim {
+    from {
+        transform: rotate(0deg);
+    }
+    to {
+        transform: rotate(360deg);
+    }
+}
+
+
+.card__content-img {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    background-image: url(../fondoImagen.png);
+    background-repeat: no-repeat;
+    background-size: cover;
+    /* o "contain" según el efecto deseado */
+    background-position: center;
+    width: 100%;
+    height: 50%;
+}
+
+.img {
+    width: 110px;
+    height: 110px;
+    border-radius: 50%;
+    box-shadow: 0 4px 8px rgba(0, 0, 0, 0.177);
+}
+
+.card__content {
+    height: 50%;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 20px;
+}
+
+.card__content-titles {
+    display: inline-flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    margin-bottom: 5px;
+}
+
+.title {
+    font-size: 2rem;
+    font-weight: 500;
+}
+
+.subtitle {
+    font-size: 1rem;
+    font-weight: 500;
+    color: #989898;
+}
+
+.card__content-icons {
+    width: 60%;
+    display: flex;
+    justify-content: space-evenly;
+}
+
+.icon {
+    font-size: 1.5rem;
+}
+
+.card__content-text {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 80%;
+}
+
+.text {
+    text-align: center;
+}
+
+.card__content-buttons {
+    display: flex;
+    align-items: center;
+    justify-content: space-evenly;
+    height: 20%;
+}
+
+.button {
+    background-color: #e03f8d;
+    border: 1px solid;
+    color: white;
+    font-weight: 600;
+    padding: 0.6rem 3rem;
+    border-radius: 40px;
+    width: 150px;
+    max-width: 500px;
+    transition: 0.5s;
+}
+
+.button:hover {
+    background-color: transparent;
+    color: #989898;
+    border: 2px solid #989898;
+}
+
+.button--borde-gris {
+    background-color: transparent;
+    color: #989898;
+    border: 2px solid #989898;
+}
+
+.button--borde-gris:hover {
+    background-color: #e03f8d;
+    color: #fff;
+    border: none;
+}
+
